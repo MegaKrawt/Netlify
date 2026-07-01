@@ -22,6 +22,7 @@ export default async function(request, context) {
             client_id: body.client_id,
             client_secret: Deno.env.get("GOOGLE_CLIENT_SECRET"), // Чтение переменной в Edge-функциях
             grant_type: body.grant_type,
+            redirect_uri: body.redirect_uri
         });
 
         if (body.code) googleParams.append('code', body.code);
